@@ -1,10 +1,4 @@
 #include "gauss.h"
-#include <stdio.h>
-
-/**
- * Zwraca 0 - elimnacja zakonczona sukcesem
- * Zwraca 1 - macierz osobliwa - dzielenie przez 0
- */
 
 int eliminate(Matrix *mat, Matrix *b){
     int r = mat -> r;
@@ -14,16 +8,15 @@ int eliminate(Matrix *mat, Matrix *b){
 
     for (int i = 0; i < r; i++) {
 	divider = mat -> data[i][i];
-
-	if (divider != 0.0) {
-	    for (int j = 0; j < c; j++) {
-		    mat -> data[i][j] /= divider;
-	    }
+	if (divider == 0.) {
+	    return -1;
 	}
 
-	if (divider != 0.) {
-	    b -> data[0][0] /= divider;
+	for (int j = 0; j < c; j++) {
+		mat -> data[i][j] /= divider;
 	}
+
+	b -> data[0][0] /= divider;
 
 	for (int j = 0; j < c; j++) {
 	    if (i == j) {
@@ -41,11 +34,12 @@ int eliminate(Matrix *mat, Matrix *b){
 
 	if (i + 1 < r) {
 	    double d = mat -> data[i + 1][i + 1];
-	    for (int j = 0; j < c; j++) {
+	    if (d == 0.) {
+		return -1;
+	    }
 
-		if (d != 0.0) {
-		    mat -> data[i + 1][j] /= d;
-		}
+	    for (int j = 0; j < c; j++) {
+		mat -> data[i + 1][j] /= d;
 	    }
 
 	    b -> data[i + 1][0] /= d;
