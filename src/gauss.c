@@ -35,7 +35,7 @@ int eliminate(Matrix *mat, Matrix *b){
 	if (i + 1 < r) {
 	    double d = mat -> data[i + 1][i + 1];
 	    if (d == 0.) {
-		return -1;
+		return 1;
 	    }
 
 	    for (int j = 0; j < c; j++) {
