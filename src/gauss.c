@@ -9,14 +9,14 @@ int eliminate(Matrix *mat, Matrix *b){
     for (int i = 0; i < r; i++) {
 	divider = mat -> data[i][i];
 	if (divider == 0.) {
-	    return -1;
+	    return 1;
 	}
 
 	for (int j = 0; j < c; j++) {
 		mat -> data[i][j] /= divider;
 	}
 
-	b -> data[0][0] /= divider;
+	b -> data[i][0] /= divider;
 
 	for (int j = 0; j < c; j++) {
 	    if (i == j) {
