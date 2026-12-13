@@ -17,8 +17,6 @@ int main(int argc, char ** argv) {
 	printToScreen(b);
 
 	res = eliminate(A,b);
-	printToScreen(A);
-	printToScreen(b);
 	if(res == 1)
 	{
 		fprintf(stderr,"Błąd! Jest to macierz osobliwa!\n");
@@ -29,11 +27,13 @@ int main(int argc, char ** argv) {
 	res = backsubst(x,A,b);
 	if(res == 1)
 	{
-
+		fprintf(stderr,"Uwaga! Nie można dzielić przez zero\n");
+		return EXIT_FAILURE;
 	}
 	else if( res == 2)
 	{
-
+		fprintf(stderr,"Błąd! Macierze mają nieodpowiednie rozmiary\n");
+		return EXIT_FAILURE;
 	}
 		printToScreen(x);
 	  freeMatrix(x);
