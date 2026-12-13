@@ -17,10 +17,24 @@ int main(int argc, char ** argv) {
 	printToScreen(b);
 
 	res = eliminate(A,b);
+	printToScreen(A);
+	printToScreen(b);
+	if(res == 1)
+	{
+		fprintf(stderr,"Błąd! Jest to macierz osobliwa!\n");
+		return EXIT_FAILURE;
+	}
 	x = createMatrix(b->r, 1);
 	if (x != NULL) {
 	res = backsubst(x,A,b);
+	if(res == 1)
+	{
 
+	}
+	else if( res == 2)
+	{
+
+	}
 		printToScreen(x);
 	  freeMatrix(x);
 	} else {
