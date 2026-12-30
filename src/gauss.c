@@ -1,56 +1,47 @@
 #include "gauss.h"
 #include "mat_io.h"
+#include <math.h>
 
 int eliminate(Matrix *mat, Matrix *b){
     int r = mat -> r;
     int c = mat -> c;
 
-    double divider = mat -> data[0][0];
-
-    if (divider == 0.) {
-        return 1;
+    if (r != c || b -> r != r) {
+        return 2;
     }
 
-    for (int j = 0; j < c; j++) {
-        mat -> data[0][j] /= divider;
+    for (int i = 0; i < r; i++) {
+        int best = i;
+        for (int k = i + 1; k < r; k++) {
+            if (fabs(mat -> data[k][i]) > fabs(mat -> data[best][i])) {
+                best = k;
+            }
+        }
+
+        double *tmp = mat -> data[i];
+        mat -> data[i] = mat -> data[best];
+        mat -> data[best] = tmp;
+
+        tmp = b -> data[i];
+        b -> data[i] = b -> data[best];
+        b -> data[best] = tmp;
+
+        double divider = mat -> data[i][i];
+
+        if (fabs(divider) < THRESHOLD) {
+            return 1;
+        }
+
+        for (int k = i + 1; k < r; k++) {
+            double meaningful_number = mat -> data[k][i] / divider;
+
+            for (int j = i; j < c; j++) {
+                mat -> data[k][j] -= meaningful_number * mat -> data[i][j];
+            }
+
+            b -> data[k][0] -= meaningful_number * b -> data[i][0];
+        }
     }
-
-    b -> data[0][0] /= divider;
-    
-    for (int j = 1; j < c; j++) {
-        double meaningful_number = mat -> data[j][0];
-        for (int k = 0; k < c; k++) {
-            mat -> data[j][k] = mat -> data[j][k] - (meaningful_number * mat -> data[0][k]);
-        }
-
-        b -> data[j][0] = b -> data[j][0] - (meaningful_number * b -> data[0][0]);
-    }
-
-        double d = mat -> data[r - 2][c - 2];
-
-        if (d == 0.) {
-        return 1;
-        }
-
-        for (int j = 0; j < c; j++) {
-        mat -> data[r-2][j] /= d;
-        }
-        b -> data[r - 2][0] /= d;
-
-        double meaningful_number = mat -> data[r-1][c-2];
-
-        for(int j = 0; j < c;j++)
-        {
-        (mat -> data[r - 1][j]) = (mat -> data[r-1][j]) - meaningful_number * (mat -> data[r-2][j]);
-        }
-
-    b -> data[r-1][0] = b -> data[r - 1][0] - meaningful_number * (b -> data[r - 2][0]);
-
-        double fraction = mat -> data[r-1][c-1];
-
-        b -> data[r-1][0] = (1/fraction) * (b -> data[r-1][0]);
-
-        mat -> data[r-1][c-1] = 1;
 
     return 0;
 }
