@@ -28,7 +28,7 @@ int eliminate(Matrix *mat, Matrix *b){
 
         double divider = mat -> data[i][i];
 
-        if (fabs(divider) < 1e-12) {
+        if (fabs(divider) < THRESHOLD) {
             return 1;
         }
 
